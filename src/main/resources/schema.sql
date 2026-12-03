@@ -1,11 +1,11 @@
 CREATE TABLE IF NOT EXISTS usuarios (
     id_usuario BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-    usuario VARCHAR(191) COLLATE utf8mb4_0900_as_ci NOT NULL UNIQUE,
+    usuario VARCHAR(191) NOT NULL UNIQUE,
     nombre TEXT NOT NULL,
     password_hash TEXT NOT NULL,
     rol VARCHAR(20) NOT NULL CHECK(rol IN ('SUPERVISOR','EJECUTIVO')),
     activo INTEGER NOT NULL DEFAULT 1 CHECK(activo IN (0,1))
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_as_cs;
+);
 
 CREATE TABLE IF NOT EXISTS organizaciones (
     id_organizacion BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
@@ -17,7 +17,7 @@ CREATE TABLE IF NOT EXISTS organizaciones (
     sitio_web TEXT,
     publico_asociado TEXT,
     observaciones TEXT
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_as_cs;
+);
 
 CREATE TABLE IF NOT EXISTS contactos (
     id_contacto BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
@@ -30,7 +30,7 @@ CREATE TABLE IF NOT EXISTS contactos (
     medio_preferente TEXT,
     UNIQUE(id_contacto,id_organizacion),
     FOREIGN KEY (id_organizacion) REFERENCES organizaciones(id_organizacion)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_as_cs;
+);
 
 CREATE TABLE IF NOT EXISTS oportunidades (
     id_oportunidad BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
@@ -66,7 +66,7 @@ CREATE TABLE IF NOT EXISTS oportunidades (
     FOREIGN KEY (id_responsable) REFERENCES usuarios(id_usuario),
     FOREIGN KEY (id_organizacion) REFERENCES organizaciones(id_organizacion),
     FOREIGN KEY (id_contacto_principal) REFERENCES contactos(id_contacto)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_as_cs;
+);
 
 CREATE TABLE IF NOT EXISTS seguimientos (
     id_seguimiento BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
@@ -93,4 +93,4 @@ CREATE TABLE IF NOT EXISTS seguimientos (
     FOREIGN KEY (id_autor) REFERENCES usuarios(id_usuario),
     FOREIGN KEY (id_contacto) REFERENCES contactos(id_contacto),
     FOREIGN KEY (resuelta_por_id) REFERENCES seguimientos(id_seguimiento)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_as_cs;
+);
