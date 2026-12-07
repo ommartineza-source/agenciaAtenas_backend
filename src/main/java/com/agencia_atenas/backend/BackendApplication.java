@@ -10,6 +10,10 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class BackendApplication {
     public static void main(String[] args) {
         SpringApplication app = new SpringApplication(BackendApplication.class);
+        if (args.length == 1 && "cambiar-clave".equals(args[0])) {
+            CambiarClaveUsuario.ejecutar(app);
+            return;
+        }
         if (args.length > 0 && "crear-supervisor".equals(args[0])) {
             if (args.length != 3) throw new IllegalArgumentException("Uso: crear-supervisor USUARIO NOMBRE");
             app.setWebApplicationType(WebApplicationType.NONE);

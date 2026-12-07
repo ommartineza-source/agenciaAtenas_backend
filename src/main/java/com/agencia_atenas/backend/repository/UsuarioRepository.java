@@ -32,4 +32,7 @@ public class UsuarioRepository {
     public long insertar(Map<String, Object> datos) {
         return jdbc.insertar("usuarios", datos);
     }
+    public boolean cambiarClave(long id, String hash) {
+        return jdbc.actualizar("UPDATE usuarios SET password_hash=? WHERE id_usuario=?", hash, id) == 1;
+    }
 }

@@ -42,5 +42,9 @@ public class AgenciaRepository {
             valor instanceof java.sql.Timestamp fecha ? fecha.toLocalDateTime().format(formato) : valor);
         return resultado;
     }
-    public void ejecutar(String sql,Object... args) { db.update(sql,args); }
+    public void ejecutar(String sql,Object... args) { actualizar(sql, args); }
+
+    int actualizar(String sql, Object... args) {
+        return db.update(sql, args);
+    }
 }

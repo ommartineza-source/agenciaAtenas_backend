@@ -44,10 +44,24 @@ public class UsuarioService {
         if(datos.usuario()==null || datos.usuario().isBlank() || datos.nombre()==null || datos.nombre().isBlank() ||
            !("SUPERVISOR".equals(datos.rol()) || "EJECUTIVO".equals(datos.rol())) || datos.password()==null || datos.password().length()<8)
             throw new ErrorApi(422,"Revisa los datos del usuario");
-        byte[] bytes=new byte[16];
-        new SecureRandom().nextBytes(bytes);
-        String sal=HexFormat.of().formatHex(bytes);
         return repo.insertar(Map.of("usuario",datos.usuario(),"nombre",datos.nombre(),"rol",datos.rol(),
-            "password_hash",sal+":"+HexFormat.of().formatHex(hash(datos.password(),sal))));
+            "password_hash", generarHash(datos.password())));
+    }
+
+    @Transactional
+    public void cambiarClave(long id, String clave) {
+        if (clave.isBlank()) {
+            throw new IllegalArgumentException("Ingresa una contraseña.");
+        }
+        if (!repo.cambiarClave(id, generarHash(clave))) {
+            throw new IllegalArgumentException("No existe un usuario con ID " + id);
+        }
+    }
+
+    private String generarHash(String clave) {
+        byte[] bytes = new byte[16];
+        new SecureRandom().nextBytes(bytes);
+        String sal = HexFormat.of().formatHex(bytes);
+        return sal + ":" + HexFormat.of().formatHex(hash(clave, sal));
     }
 }
